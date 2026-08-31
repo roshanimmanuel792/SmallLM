@@ -73,7 +73,7 @@ def train_model(
         weight_decay=cfg.train.weight_decay,
     )
     use_amp = device.type == "cuda"
-    scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
     batches = iter_batches(
         train_tokens, cfg.data.seq_len, cfg.train.batch_size, device

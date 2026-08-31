@@ -78,7 +78,19 @@ jupyter lab notebooks/
 
 ## Sample generations
 
-*(filled in after the `toy` training run in this environment)*
+`toy` config, **4.2M parameters**, trained 2 500 steps on a 40 MB TinyStories slice (~10M tokens, 8 192 tokens/step). Held-out NLL **2.15** (perplexity **~8.6**). Untrained NLL is $\ln 4096 \approx 8.32$.
+
+**Prompt:** `Once upon a time` (temperature 0.7, top-p 0.9)
+
+> Once upon a time, there was a little girl named Lily. She loved to play outside in the sun and feel the warm sunshine on her face. One day, Lily's mommy said, "Lily, let's go play!"
+> Lily was very excited and started to play with her toys. She had so much fun playing with her friends. When it was time to go home, Lily put her toys away and her mommy said, "Thank you for playing with me, mommy!"
+
+**Prompt:** `Once upon a time` (greedy)
+
+> Once upon a time, there was a little girl named Lily. She loved to play outside in the sun and feel the warm sun on her face. One day, Lily's mom asked her to help with the sunflower. Lily was so excited to help and they went to the park.
+> As they were walking, Lily saw a big, scary dog. The dog was barking and Lily was scared.
+
+This is a 4M-parameter model trained from random weights. It learned TinyStories syntax, names, and dialogue — not world knowledge. More tokens and `configs/small.yaml` on a GPU continue the same curve. Full transcripts: [`samples/toy_generations.txt`](samples/toy_generations.txt).
 
 ## Project layout
 

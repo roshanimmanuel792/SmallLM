@@ -149,7 +149,9 @@ def generate_cmd(
         top_p=top_p,
         eos_id=tok.eos_id,
     )
-    typer.echo(tok.decode(out[0].tolist()))
+    text = tok.decode(out[0].tolist())
+    text = text.split("<|endoftext|>")[0].strip()
+    typer.echo(text)
 
 
 def main() -> None:

@@ -1,0 +1,29 @@
+# Axiom toy (4.2M params) — samples after 2 500 steps on TinyStories
+
+Prompt: Once upon a time
+temperature=0.7 top-p=0.9
+
+Once upon a time, there was a little girl named Lily. She loved to play outside in the sun and feel the warm sunshine on her face. One day, Lily's mommy said, "Lily, let's go play!"
+Lily was very excited and started to play with her toys. She had so much fun playing with her friends. When it was time to go home, Lily put her toys away and her mommy said, "Thank you for playing with me, mommy!"
+
+---
+
+Prompt: Once upon a time
+greedy (temperature=0)
+
+Once upon a time, there was a little girl named Lily. She loved to play outside in the sun and feel the warm sun on her face. One day, Lily's mom asked her to help with the sunflower. Lily was so excited to help and they went to the park.
+As they were walking, Lily saw a big, scary dog. The dog was barking and Lily was scared.
+
+---
+
+Prompt: Lily found a red ball in the garden.
+temperature=0.8 top-p=0.9
+
+Lily found a red ball in the garden. She showed it to her mom and said, "Look, mom, this is a nice ball. It can hit you with your ball. But you have to share. Do you want to play with me?"
+Her mom said, "Yes, I do. But first, you have to share with me."
+
+---
+
+Checkpoint: checkpoints/toy/best.pt
+val NLL ≈ 2.15  (perplexity ≈ 8.6) after 2500 steps, 8192 tokens/step.
+Init NLL is ln(4096) ≈ 8.32.

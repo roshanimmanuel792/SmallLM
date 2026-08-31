@@ -19,8 +19,8 @@ def encode_file(
 ) -> np.ndarray:
     """Encode a text file to a 1-D uint16/uint32 memmap-friendly array."""
     text = path.read_text(encoding="utf-8", errors="replace")
-    # TinyStories is one story per blank-line-separated block. Encode as a
-    # stream, inserting eos between stories so the model learns document ends.
+    # TinyStories uses <|endoftext|> between documents; also split on blank lines.
+    text = text.replace("<|endoftext|>", "\n\n")
     stories = [s.strip() for s in text.split("\n\n") if s.strip()]
     ids: list[int] = []
     from tqdm import tqdm
