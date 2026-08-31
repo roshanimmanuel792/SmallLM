@@ -1,0 +1,51 @@
+[project]
+name = "axiom-slm"
+version = "0.1.0"
+description = "Axiom: a from-scratch Small Language Model (Llama-style transformer, BPE, train, generate)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Axiom" }]
+keywords = ["llm", "transformer", "from-scratch", "small-language-model"]
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "tqdm>=4.66",
+    "regex>=2024.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "jupyter>=1.0",
+    "ipykernel>=6.29",
+]
+learn = [
+    "jupyter>=1.0",
+    "ipykernel>=6.29",
+]
+
+[project.scripts]
+axiom = "axiom.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["axiom"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "jupyter>=1.0",
+    "ipykernel>=6.29",
+]

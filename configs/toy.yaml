@@ -1,0 +1,44 @@
+name: toy
+
+model:
+  n_layers: 4
+  dim: 256
+  n_heads: 4
+  n_kv_heads: 2
+  hidden_dim: 768
+  vocab_size: 4096
+  max_seq_len: 256
+  rope_theta: 10000.0
+  dropout: 0.0
+  norm_eps: 1.0e-6
+
+tokenizer:
+  vocab_size: 4096
+  path: data/tinystories/tokenizer.json
+  # BPE is trained on a prefix of the train split; 4k vocab saturates quickly.
+  train_chars: 3000000
+
+data:
+  dataset: tinystories
+  data_dir: data/tinystories
+  # Stream this many bytes from TinyStories-train.txt (CPU-friendly subset).
+  train_bytes: 40000000
+  seq_len: 256
+
+train:
+  batch_size: 8
+  grad_accum: 4
+  max_steps: 2500
+  lr: 6.0e-4
+  min_lr: 6.0e-5
+  warmup_steps: 100
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_every: 250
+  eval_batches: 20
+  save_dir: checkpoints/toy
+  seed: 42
+  log_every: 25
+  num_workers: 0
